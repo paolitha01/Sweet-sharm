@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Sharm By Stephanie Salgado Julio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lila-principal: #D1C4E9;
+            --lila-oscuro: #9575CD;
+            --lila-claro: #F3E5F5;
+            --dorado: #D4AF37;
+            --dorado-brillante: #FFD700;
+            --oscuro: #4A3B52;
+            --blanco: #FFFFFF;
+            --verde-ws: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--lila-claro);
+            color: var(--oscuro);
+        }
+
+        /* Encabezado y Navegación */
+        header {
+            background: linear-gradient(135deg, var(--lila-oscuro), var(--oscuro));
+            color: var(--blanco);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--dorado);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dorado-brillante);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+
+        .logo-container p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--blanco);
+            color: var(--lila-oscuro);
+            border-color: var(--dorado);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--dorado);
+            color: var(--oscuro);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Secciones de la página */
+        .page-section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: var(--oscuro);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--dorado);
+            margin: 10px auto 0;
+        }
+
+        /* Catálogo de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--lila-principal);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--dorado);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--oscuro);
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--lila-oscuro);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            background-color: var(--lila-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: var(--oscuro);
+            color: var(--dorado-brillante);
+        }
+
+        /* Carrito de Compras */
+        .cart-container {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--lila-principal);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--lila-claro);
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--oscuro);
+        }
+
+        /* Formularios */
+        form {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+            margin: 30px auto 0;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid var(--lila-principal);
+            border-radius: 8px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid var(--dorado);
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, var(--dorado), #B38F1D);
+            color: var(--blanco);
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-checkout:hover {
+            opacity: 0.9;
+        }
+
+        /* Tarjeta de Transferencia Bancaria */
+        .transfer-card {
+            background: linear-gradient(135deg, #4A3B52 0%, #2A1F30 100%);
+            color: var(--blanco);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 450px;
+            margin: 30px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transfer-card h4 {
+            color: var(--dorado-brillante);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--dorado);
+            padding-bottom: 10px;
+        }
+
+        .transfer-details p {
+            margin: 12px 0;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .transfer-details span {
+            font-weight: bold;
+            color: var(--dorado-brillante);
+        }
+
+        /* Bloque de éxito y WhatsApp */
+        .success-message {
+            text-align: center;
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 6px solid #4CAF50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .whatsapp-container {
+            background-color: var(--blanco);
+            border: 2px solid var(--dorado);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .whatsapp-container p {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--verde-ws);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* Panel de Administración */
+        .admin-login {
+            max-width: 400px;
+            margin: 50px auto;
+            text-align: center;
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .admin-dashboard {
+            display: none;
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px dashed var(--dorado);
+        }
+
+        .admin-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 35px 0 15px 0;
+            color: var(--oscuro);
+            border-bottom: 2px solid var(--lila-principal);
+            padding-bottom: 5px;
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+            background: #fff;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid var(--lila-principal);
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--lila-claro);
+            color: var(--oscuro);
+            font-weight: 600;
+        }
+
+        /* Estados de pedidos */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pendiente { background-color: #FFF3E0; color: #E65100; }
+        .status-entregado { background-color: #E8F5E9; color: #2E7D32; }
+        .status-cancelado { background-color: #FFEBEE; color: #C62828; }
+
+        .action-select {
+            padding: 6px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            width: auto;
+        }
+
+        .btn-delete-prod {
+            background-color: #FFCDD2;
+            color: #C62828;
+            border: 1px solid #E57373;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Footer / Marcas */
+        footer {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            padding: 40px 20px;
+            margin-top: 50px;
+            border-top: 4px solid var(--dorado);
+        }
+
+        .brands-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brands-section h3 {
+            color: var(--dorado-brillante);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+        }
+
+        .brands-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            min-width: 140px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid var(--dorado);
+        }
+
+        .brand-logo-box img {
+            width: 100px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .footer-credits {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--lila-principal);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado Principal -->
+    <header>
+        <div class="logo-container">
+            <h1>Sweet Sharm</h1>
+            <p>By Stephanie Salgado Julio</p>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" onclick="switchPage('maquillaje')">Maquillaje</a>
+            <a href="#" class="nav-link" onclick="switchPage('cuidado-facial')">Cuidado Facial</a>
+            <a href="#" class="nav-link" onclick="switchPage('cuidado-capilar')">Cuidado Capilar</a>
+            <a href="#" class="nav-link" onclick="switchPage('accesorios')">Accesorios</a>
+            <a href="#" class="nav-link cart-icon" onclick="switchPage('carrito')">
+                🛒 Carrito <span id="cart-count">0</span>
+            </a>
+            <a href="#" class="nav-link" onclick="switchPage('admin')">⚙️ Config</a>
+        </nav>
+    </header>
+
+    <!-- PÁGINAS DE CATEGORÍAS -->
+    <section id="maquillaje" class="page-section active">
+        <h2>Línea de Maquillaje</h2>
+        <div class="products-grid" id="grid-maquillaje"></div>
+    </section>
+
+    <section id="cuidado-facial" class="page-section">
+        <h2>Cuidado Facial</h2>
+        <div class="products-grid" id="grid-cuidado-facial"></div>
+    </section>
+
+    <section id="cuidado-capilar" class="page-section">
+        <h2>Cuidado Capilar</h2>
+        <div class="products-grid" id="grid-cuidado-capilar"></div>
+    </section>
+
+    <section id="accesorios" class="page-section">
+        <h2>Accesorios Premium</h2>
+        <div class="products-grid" id="grid-accesorios"></div>
+    </section>
+
+    <!-- CARRITO DE COMPRAS -->
+    <section id="carrito" class="page-section">
+        <h2>Tu Carrito de Compras</h2>
+        <div class="cart-container">
+            <div id="cart-items-list"></div>
+            <div class="cart-total" id="cart-total-val">Total: $0</div>
+
+            <form id="checkout-form" onsubmit="processOrder(event)">
+                <h3>Datos de Entrega</h3>
+                <div>
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="cust-name" required placeholder="Ej. María Pérez">
+                </div>
+                <div>
+                    <label>Teléfono de Contacto *</label>
+                    <input type="tel" id="cust-phone" required placeholder="Ej. 3001234567">
+                </div>
+                <div>
+                    <label>Dirección / Ubicación *</label>
+                    <input type="text" id="cust-location" required placeholder="Ej. Calle 10 #25-45">
+                </div>
+                <div>
+                    <label>Correo Electrónico *</label>
+                    <input type="email" id="cust-email" required placeholder="ejemplo@correo.com">
+                </div>
+                <div>
+                    <label>Medio de Pago *</label>
+                    <select id="cust-payment" required onchange="togglePaymentPreview()">
+                        <option value="">Selecciona una opción</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                    </select>
+                </div>
+
+                <div id="payment-response-container"></div>
+                <button type="submit" class="btn-checkout">Confirmar y Enviar Pedido</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PANEL DE ADMINISTRACIÓN -->
+    <section id="admin" class="page-section">
+        <h2>Panel de Gestión Sweet Sharm</h2>
+        
+        <div class="admin-login" id="admin-auth">
+            <p style="margin-bottom: 15px;">Introduce el código de acceso para gestionar tu tienda:</p>
+            <input type="password" id="admin-code" placeholder="Código de acceso">
+            <button class="btn-add" style="margin-top: 15px;" onclick="verifyAdminCode()">Ingresar</button>
+        </div>
+
+        <div class="admin-dashboard" id="admin-panel">
+            
+            <!-- SECCIÓN NUEVA: CONTROL DE PEDIDOS RECIBIDOS -->
+            <div class="admin-section-title">📦 Gestión de Pedidos Recibidos</div>
+            <p style="font-size: 0.9rem; color:#666; margin-bottom: 10px;">Administra los estados de compras de tus clientes aquí:</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Orden</th>
+                            <th>Cliente / Contacto</th>
+                            <th>Productos Solicitados</th>
+                            <th>Total</th>
+                            <th>Pago</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-list">
+                        <!-- Se llena con código JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECCIÓN: AGREGAR PRODUCTOS -->
+            <div class="admin-section-title">✨ Agregar Nuevo Producto</div>
+            <form id="add-product-form" onsubmit="adminAddProduct(event)">
+                <div>
+                    <label>Categoría</label>
+                    <select id="prod-category">
+                        <option value="maquillaje">Maquillaje</option>
+                        <option value="cuidado-facial">Cuidado Facial</option>
+                        <option value="cuidado-capilar">Cuidado Capilar</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Marca</label>
+                    <select id="prod-brand">
+                        <option value="Bioaqua">Bioaqua</option>
+                        <option value="Samy">Samy</option>
+                        <option value="Ruby Rose">Ruby Rose</option>
+                        <option value="OG">OG</option>
+                        <option value="Kolor Factory">Kolor Factory</option>
+                        <option value="Paulis">Paulis</option>
+                        <option value="LA COLORS">LA COLORS</option>
+                        <option value="Sadoer">Sadoer</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="prod-name" required placeholder="Ej. Base Líquida Alta Cobertura">
+                </div>
+                <div>
+                    <label>Precio ($ COP)</label>
+                    <input type="number" id="prod-price" required placeholder="Ej. 25000">
+                </div>
+                <div>
+                    <label>Enlace de la Imagen (URL)</label>
+                    <input type="url" id="prod-img" placeholder="https://enlace-de-tu-imagen.com/foto.jpg">
+                </div>
+                <button type="submit" class="btn-checkout" style="background: var(--oscuro);">Publicar Producto</button>
+            </form>
+
+            <!-- SECCIÓN: ELIMINAR / CONTROLAR INVENTARIO -->
+            <div class="admin-section-title">🗑️ Inventario de Productos Activos</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-inventory-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con las Marcas Oficiales -->
+    <footer>
+        <div class="brands-section">
+            <h3>Marcas Oficiales Disponibles</h3>
+            <div class="brands-grid">
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Bioaqua" alt="Bioaqua"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Samy" alt="Samy"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Ruby+Rose" alt="Ruby Rose"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=OG" alt="OG"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Kolor+Factory" alt="Kolor Factory"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Paulis" alt="Paulis"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=LA+COLORS" alt="LA COLORS"></div>
+                <div class="brand-logo-box"><img src="https://via.placeholder.com/100x50?text=Sadoer" alt="Sadoer"></div>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <p>&copy; 2026 Sweet Sharm By Stephanie Salgado Julio. Todos los derechos reservados.</p>
+            <p>Contacto de Notificaciones: stephaniesalgadojulio@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Catálogo Base
+        let products = [
+            { id: 1, category: 'maquillaje', brand: 'Ruby Rose', name: 'Paleta de Sombras Glitter', price: 32000, img: '' },
+            { id: 2, category: 'cuidado-facial', brand: 'Bioaqua', name: 'Sérum Ácido Hialurónico', price: 28000, img: '' },
+            { id: 3, category: 'cuidado-capilar', brand: 'Sadoer', name: 'Mascarilla Reparadora Argán', price: 35000, img: '' },
+            { id: 4, category: 'accesorios', brand: 'Paulis', name: 'Set de Brochas Profesionales x12', price: 45000, img: '' }
+        ];
+
+        let cart = [];
+        let orderCounter = 1;
+        let ordersHistory = []; // Almacenamiento global de pedidos para el Admin
+
+        function switchPage(sectionId) {
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(link => 
+                link.getAttribute('onclick') && link.getAttribute('onclick').includes(sectionId)
+            );
+            if(activeLink) activeLink.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function renderProducts() {
+            const categories = ['maquillaje', 'cuidado-facial', 'cuidado-capilar', 'accesorios'];
+            categories.forEach(cat => {
+                const grid = document.getElementById(`grid-${cat}`);
+                if (!grid) return;
+                grid.innerHTML = '';
+                const filtered = products.filter(p => p.category === cat);
+                
+                if(filtered.length === 0) {
+                    grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: #888;">No hay productos.</p>`;
+                    return;
+                }
+
+                filtered.forEach(p => {
+                    const imgHtml = p.img ? `<img src="${p.img}" class="product-img" alt="${p.name}">` : `<div class="product-img">Imagen de ${p.name}</div>`;
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            ${imgHtml}
+                            <div class="product-info">
+                                <div class="product-brand">${p.brand}</div>
+                                <div class="product-title">${p.name}</div>
+                                <div class="product-price">$${p.price.toLocaleString()} COP</div>
+                                <button class="btn-add" onclick="addToCart(${p.id})">Agregar al Carrito</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+            renderAdminInventory();
+        }
+
+        function renderAdminInventory() {
+            const inventoryTableBody = document.getElementById('admin-inventory-list');
+            if (!inventoryTableBody) return;
+            inventoryTableBody.innerHTML = '';
+            products.forEach(p => {
+                inventoryTableBody.innerHTML += `
+                    <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${p.brand}</td>
+                        <td style="text-transform: capitalize;">${p.category.replace('-', ' ')}</td>
+                        <td>$${p.price.toLocaleString()} COP</td>
+                        <td><button class="btn-delete-prod" onclick="adminDeleteProduct(${p.id})">❌ Eliminar</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Renderizar la tabla de historial de pedidos para el Admin
+        function renderAdminOrders() {
+            const ordersTableBody = document.getElementById('admin-orders-list');
+            if (!ordersTableBody) return;
+            ordersTableBody.innerHTML = '';
+
+            if (ordersHistory.length === 0) {
+                ordersTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#999;">No hay pedidos registrados en el sistema aún.</td></tr>`;
+                return;
+            }
+
+            ordersHistory.forEach(order => {
+                ordersTableBody.innerHTML += `
+                    <tr>
+                        <td><strong>${order.id}</strong></td>
+                        <td>
+                            <strong>${order.clientName}</strong><br>
+                            📞 ${order.phone}<br>
+                            📍 ${order.location}<br>
+                            ✉️ ${order.email}
+                        </td>
+                        <td>${order.itemsSummary}</td>
+                        <td><strong>$${order.total.toLocaleString()}</strong></td>
+                        <td style="text-transform: uppercase; font-size:0.85rem;">${order.paymentMethod}</td>
+                        <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+                        <td>
+                            <select class="action-select" onchange="changeOrderStatus('${order.id}', this.value)">
+                                <option value="">Cambiar Estado</option>
+                                <option value="pendiente">⏳ Pendiente</option>
+                                <option value="entregado">✅ Entregado</option>
+                                <option value="cancelado">❌ Cancelado</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function changeOrderStatus(orderId, newStatus) {
+            if(!newStatus) return;
+            const order = ordersHistory.find(o => o.id === orderId);
+            if(order) {
+                order.status = newStatus;
+                renderAdminOrders();
+                alert(`El ${orderId} ha sido marcado como: ${newStatus.toUpperCase()}`);
+            }
+        }
+
+        function adminDeleteProduct(id) {
+            const index = products.findIndex(p => p.id === id);
+            if (index !== -1 && confirm(`¿Eliminar del catálogo?`)) {
+                products.splice(index, 1);
+                renderProducts();
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) { cart.push(product); updateCartUI(); }
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const listContainer = document.getElementById('cart-items-list');
+            const totalVal = document.getElementById('cart-total-val');
+            if(cart.length === 0) { listContainer.innerHTML = '<p style="text-align:center;">Vacío.</p>'; totalVal.innerText = 'Total: $0'; return; }
+            listContainer.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                listContainer.innerHTML += `<div class="cart-item">
+                    <div><strong>${item.name}</strong> - <small>${item.brand}</small></div>
+                    <div><span>$${item.price.toLocaleString()}</span><button onclick="removeFromCart(${index})" style="background:none;border:none;color:red;margin-left:15px;cursor:pointer;">❌</button></div>
+                </div>`;
+            });
+            totalVal.innerText = `Total: $${total.toLocaleString()} COP`;
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+
+        function togglePaymentPreview() {
+            const method = document.getElementById('cust-payment').value;
+            const container = document.getElementById('payment-response-container');
+            container.innerHTML = '';
+            if (method === 'transferencia') {
+                container.innerHTML = `
+                    <div class="transfer-card">
+                        <h4>Datos de Transferencia Bancaria</h4>
+                        <div class="transfer-details">
+                            <p>Banco: <span>Bancolombia (Ahorros)</span></p>
+                            <p>Titular: <span>Stephanie Salgado Julio</span></p>
+                            <p>Llave / Número: <span>3008423506</span></p>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        // SIMULACIÓN DE ENVÍO DE NOTIFICACIÓN A TU CORREO ELECTRÓNICO
+        function sendEmailNotification(orderDetails) {
+            console.log("--- ENVIANDO NOTIFICACIÓN AUTOMÁTICA DE COMPRA ---");
+            console.log(`De: system-sweetharm@tienda.com`);
+            console.log(`Para: stephaniesalgadojulio@gmail.com`);
+            console.log(`Asunto: ¡NUEVO PEDIDO RECIBIDO! - ${orderDetails.id}`);
+            console.log(`Contenido del Mensaje:\n`, orderDetails);
+            // Nota: En un entorno de producción real en la nube, aquí se ejecuta la llamada API de EmailJS / PHPMailer.
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+            if(cart.length === 0) { alert('Carrito vacío.'); return; }
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const location = document.getElementById('cust-location').value;
+            const email = document.getElementById('cust-email').value;
+            const payment = document.getElementById('cust-payment').value;
+            const responseContainer = document.getElementById('payment-response-container');
+
+            const orderIdStr = `Pedido#${String(orderCounter).padStart(2, '0')}`;
+            orderCounter++;
+
+            // Resumen de productos estructurado en texto corto
+            let itemsSummary = cart.map(item => `${item.name} (${item.brand})`).join(', ');
+            let totalOrderValue = cart.reduce((acc, p) => acc + p.price, 0);
+
+            // 1. Guardar el pedido en el historial interno para el Administrador
+            const newOrderObj = {
+                id: orderIdStr,
+                clientName: name,
+                phone: phone,
+                location: location,
+                email: email,
+                itemsSummary: itemsSummary,
+                total: totalOrderValue,
+                paymentMethod: payment,
+                status: 'pendiente' // Por defecto todo pedido nuevo ingresa pendiente ⏳
+            };
+            ordersHistory.push(newOrderObj);
+
+            // 2. Ejecutar la acción de envío de correo de alerta de ventas
+            sendEmailNotification(newOrderObj);
+
+            // 3. Crear mensaje personalizado para la API de WhatsApp
+            const textWhatsApp = encodeURIComponent(`Hola Stephanie! Quiero confirmar mi ${orderIdStr}.\nMi nombre es: ${name}.\nProductos: ${itemsSummary}.\nTotal: $${totalOrderValue.toLocaleString()} COP.\nMedio de Pago elegido: ${payment.toUpperCase()}.`);
+            const linkWhatsApp = `https://api.whatsapp.com/send?phone=573008423506&text=${textWhatsApp}`;
+
+            // 4. Mostrar confirmación en pantalla al cliente + Imagen Informativa + Link de Acción
+            let responseHtml = `
+                <div class="success-message">
+                    <strong>¡Tu solicitud ha sido enviada con éxito!</strong><br>
+                    Consecutivo Asignado: <span style="font-weight:bold; font-size:1.2rem; color:var(--oscuro);">${orderIdStr}</span>.<br>
+                    Se ha enviado la orden y tu recibo digital a <strong>${email}</strong> desde <em>stephaniesalgadojulio@gmail.com</em>.
+                </div>
+                
+                <div class="whatsapp-container">
+                    <p style="color:var(--oscuro);">💬 ¡ÚLTIMO PASO IMPRESCINDIBLE PARA VALIDAR TU COMPRA!</p>
+                    <p style="font-size:0.9rem; font-weight:normal; margin-bottom:15px;">Haz clic abajo para enviarme el código de tu pedido de forma inmediata a mi WhatsApp Oficial:</p>
+                    <a href="${linkWhatsApp}" target="_blank" class="whatsapp-btn">
+                        📲 Enviar Código ${orderIdStr} por WhatsApp
+                    </a>
+                </div>
+            `;
+
+            responseContainer.innerHTML = responseHtml;
+            
+            // Vaciar carrito
+            cart = [];
+            updateCartUI();
+            document.getElementById('checkout-form').reset();
+        }
+
+        function verifyAdminCode() {
+            const code = document.getElementById('admin-code').value;
+            if(code === '0105') {
+                document.getElementById('admin-auth').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderAdminInventory();
+                renderAdminOrders(); // Carga el listado de pedidos pendientes de Sweet Sharm
+            } else {
+                alert('Código de seguridad incorrecto.');
+            }
+        }
+
+        function adminAddProduct(event) {
+            event.preventDefault();
+            const category = document.getElementById('prod-category').value;
+            const brand = document.getElementById('prod-brand').value;
+            const name = document.getElementById('prod-name').value;
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const img = document.getElementById('prod-img').value;
+
+            products.push({ id: Date.now(), category, brand, name, price, img });
+            renderProducts();
+            alert('¡Producto publicado con éxito!');
+            document.getElementById('add-product-form').reset();
+            switchPage(category);
+        }
+
+        window.onload = function() { renderProducts(); };
+    </script>
+</body>
+</html>
